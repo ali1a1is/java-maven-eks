@@ -20,7 +20,7 @@ pipeline {
         stage('deploy') {
             environment {
                 AWS_ACCESS_KEY_ID = credentials('jenkins_user_accessID')
-                AWS_SECRET_ACCESS_KEY = credentials('jenkins_user_secrety')
+                AWS_SECRET_ACCESS_KEY = credentials('jenkins_user_secret')
             }
             steps {
                 script {
