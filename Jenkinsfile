@@ -19,13 +19,13 @@ pipeline {
         }
         stage('deploy') {
             environment {
-                AWS_ACCESS_KEY_ID = credentials('jenkins_aws_access_key_id')
-                AWS_SECRET_ACCESS_KEY = credentials('jenkins-aws_secret_access_key')
+                AWS_ACCESS_KEY_ID = credentials('jenkins_user_accessID')
+                AWS_SECRET_ACCESS_KEY = credentials('jenkins_user_secrety')
             }
             steps {
                 script {
                    echo 'deploying docker image...'
-                   sh 'kubectl create deployment nginx-deployment --image=nginx'
+                   sh 'kubectl get nodes'
                 }
             }
         }
